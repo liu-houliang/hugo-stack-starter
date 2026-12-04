@@ -20,7 +20,7 @@ A **ready-to-use blog template** based on [Hugo Theme Stack v4](https://github.c
 | 📱 **Mobile Navigation** | Brand new top navigation bar with dark mode toggle, language switch, and hamburger menu |
 | 📊 **Stats Dashboard** | GitHub-style heatmap + category/tag charts + writing habit analysis |
 | 🕐 **Site Runtime** | Footer shows days since launch, clicking goes to the Stats page |
-| 🌐 **Bilingual (zh/en)** | Built-in Chinese/English support with one-click switching |
+| 🌐 **Bilingual (zh/en)** | Chinese by default, with optional English and a bilingual live demo |
 | 💬 **Waline Comments** | Integrated Waline comment system with pageview counting |
 | 🚀 **One-click Deploy** | GitHub Actions auto-build and deploy to GitHub Pages |
 | 🧩 **Custom Shortcodes** | Timeline and Title divider shortcodes |
@@ -29,80 +29,61 @@ A **ready-to-use blog template** based on [Hugo Theme Stack v4](https://github.c
 
 ## 🚀 Quick Start
 
-### Option 1: GitHub Template (Recommended — live in 5 minutes)
+### Set up on GitHub
 
-1. Click **"Use this template"** → **"Create a new repository"** at the top right
-2. Set the repo to **Public**, enter a name, and create it
-3. Go to **Settings** → **Pages** → **Source** → select **"GitHub Actions"**
-4. Edit `config/_default/config.toml` to update `baseurl` and `title`
-5. Commit your changes and wait 1–2 minutes for your GitHub Pages site to go live 🎉
+1. Choose **Use this template → Create a new repository** and create a public repository.
+2. In the new repo, open **Settings → Pages → Source** and select **GitHub Actions**.
+3. Update the URL and site titles below and commit to `main` or `master`. Open **Actions → Build and deploy** to check the result and follow the deployment link.
 
-### Option 2: Local Development
+## ⚙️ Make the blog yours
 
-```bash
-# Install Hugo Extended (>= 0.120.0)
-brew install hugo           # macOS
-scoop install hugo-extended  # Windows
+Configuration filenames below are relative to `config/_default/`. Content and asset paths start at the repository root.
 
-# Clone the repository
-git clone https://github.com/your-username/my-blog.git
-cd my-blog
+| Setting | Where to edit |
+|---|---|
+| Blog address | Set `baseurl` in `config.toml` to `https://username.github.io/repo-name/` for a project site or `https://username.github.io/` for a user site |
+| Site titles | Edit `title` under both `[en]` and `[zh]` in `languages.toml` |
+| Tagline and avatar | Edit `sidebar.subtitle` in `params.en.toml` and `params.zh.toml`. Replace `assets/img/avatar.jpg` to update the shared avatar |
+| GitHub links | Update the GitHub menu item's `url` in both `menu.*.toml` files and the GitHub card's `website` in both language files under `content/about/` |
+| Launch date | In `params.toml`, set `footer.launchDate` for the site age and `footer.since` for the copyright year |
 
-# Start local server
-hugo server
-```
+Comments and pageviews are off by default. To enable comments, set your own `comments.waline.serverURL` and turn on `comments.enabled` in `params.toml`. Set `comments.waline.pageview` to `false` for comments only. [Waline setup guide](content/post/waline-setup/index.en.md)
 
-Visit `http://localhost:1313` to preview.
+## 📝 Publish your first post
 
+New sites publish Chinese by default. [Enable English](#enable-english) before following the English post examples below.
+
+### Write on GitHub
+
+From the repo root, choose **Add file → Create new file** and enter `content/post/my-first-post/index.en.md`. Paste the example below, use today’s date, and edit the title and body. Select **Commit changes** and commit to the deployment branch. After the workflow succeeds, open the English homepage to find your post.
+
+```markdown
 ---
-
-## ⚙️ Basic Configuration
-
-All config files are in `config/_default/`:
-
-**Minimum required changes:**
-
-```toml
-# config.toml
-baseurl = "https://your-username.github.io/repo-name/"
-title   = "My Blog"
-
-# params.en.toml
-[sidebar]
-    subtitle = "Your personal tagline"
-
-# params.toml
-[footer]
-    launchDate = "2024-01-01"   # When did your blog start?
-
-[comments.waline]
-    serverURL = "https://your-waline-url/"
-```
-
-> ⚠️ **Important Note**: The template includes the author's demo Waline URL by default (for preview purposes only). For your actual blog, please **make sure to replace it with your own Waline server URL**, otherwise your comments will be stored on a public demo server! See the built-in tutorial post for Waline deployment instructions.
-
----
-
-## 📝 Write Your First Post
-
-```bash
-hugo new content post/my-first-post/index.en.md
-```
-
-Example Front Matter:
-
-```yaml
----
-title: "My First Post"
-description: "A brief description"
+title: "My first post"
 date: 2026-01-01
-categories:
-    - Technology
-tags:
-    - Hugo
-image: cover.jpg
+draft: false
 ---
+
+Welcome to my blog.
 ```
+
+### Write and preview locally
+
+Install the versions used by the deployment workflow and add their executables to PATH: Hugo Extended [0.157.0](https://github.com/gohugoio/hugo/releases/tag/v0.157.0), Go [1.25.5](https://go.dev/dl/#go1.25.5).
+
+```sh
+hugo version
+go version
+```
+
+Clone your new repository, then run these commands from its root:
+
+```sh
+hugo new content post/my-first-post/index.en.md
+hugo server -D
+```
+
+Edit `content/post/my-first-post/index.en.md` and open the English homepage at the local address printed in the terminal. New posts start as drafts. The `-D` flag includes them in your preview. To publish, set `draft: false`, check that the date is today or earlier, then commit and push to the deployment branch.
 
 ---
 
@@ -138,11 +119,15 @@ hugo-stack-starter/
 
 ---
 
-## 🗑️ Single Language Setup (Chinese only)
+## Enable English
 
-1. Remove the `[en]` block from `config/_default/languages.toml`
-2. Delete all `.en.toml` and `.en.md` files
-3. Restart `hugo server`
+In the existing `[en]` section of `config/_default/languages.toml`, change `disabled = true` to `disabled = false`. Restart your preview or redeploy. The English homepage at `/en/` and the language switcher will appear. The Chinese homepage stays at the site root. To translate a post, put `index.en.md` beside its `index.zh.md`. The English examples are already included.
+
+### Upgrade an existing bilingual site
+
+Merging the new default directly will omit English pages from the next build. Set `disabled = false` in your upgrade branch **before merging it into the deployment branch** to preserve existing English URLs. If you use your own Waline instance, retain your existing `serverURL`, `comments.enabled` and `pageview` values in the same merge.
+
+For the included Pages workflow, you can also set the repository variable `BLOG_ENABLE_ENGLISH` to `true` under **Settings → Secrets and variables → Actions → Variables** before merging. This enables English starting with the first upgraded deployment and stays in effect until you remove the variable. Local previews still follow the file setting.
 
 ---
 

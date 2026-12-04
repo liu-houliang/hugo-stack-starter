@@ -433,7 +433,9 @@
     {{ end }}
     {{ end }}
 
-    {{ partialCached "comments/provider/waline" . }}
+    {{ if and .Site.Params.comments.enabled (ne .Params.comments false) }}
+        {{ partial "comments/include" . }}
+    {{ end }}
 
 </div>
 

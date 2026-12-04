@@ -66,8 +66,9 @@
   })();
 </script>
 
-<!-- Waline pageview batch fetch (for home/list/comment-disabled pages) -->
-{{ if and .Site.Params.comments.waline.serverURL (or .IsHome .IsNode (eq .Params.comments false)) }}
+<!-- Waline pageview batch fetch (for list pages) -->
+{{ $comments := .Site.Params.comments }}
+{{ if and .IsNode $comments.enabled (eq $comments.provider "waline") (strings.TrimSpace ($comments.waline.serverURL | default "")) $comments.waline.pageview (ne .Params.comments false) }}
 <script src="//unpkg.com/@waline/client@v2/dist/pageview.js"></script>
 <script>
     window.addEventListener('DOMContentLoaded', function() {

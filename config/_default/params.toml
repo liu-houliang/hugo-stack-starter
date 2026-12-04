@@ -22,12 +22,12 @@
     default = "auto"
 
 [comments]
-    enabled  = true
+    enabled  = false
     provider = "waline"
     
 [comments.waline]
-    # IMPORTANT: Replace this with your own Waline server URL!
-    serverURL    = "https://waline-demo.liuhouliang.com/"
+    # Set your own endpoint before enabling comments.
+    serverURL    = ""
     pageview     = true
     emoji        = ["https://unpkg.com/@waline/emojis@1.0.1/weibo"]
     requiredMeta = ["name"]

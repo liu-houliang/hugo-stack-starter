@@ -15,7 +15,7 @@ tags:
 
 [Waline](https://waline.js.org/en/) is a safe and concise comment system that supports Markdown, offers free deployment, and allows users to comment without registering.
 
-This template has built-in integration for Waline. You just need to deploy the server-side application and fill in one line of configuration to enable it.
+This template has built-in integration for Waline. Comments are off by default. Deploy your own service, then set its URL and enable comments below.
 
 ---
 

@@ -27,6 +27,8 @@ hugo new content post/my-first-post/index.en.md
 
 Hugo 会根据 `archetypes/default.md` 模板自动填充初始内容。
 
+编辑新文章后，用 `hugo server -D` 预览草稿。准备发布时改成 `draft: false`，确认日期不晚于今天，提交并推送到部署分支。
+
 ### 方式二：手动创建
 
 在 `content/post/` 下新建一个文件夹，然后在其中创建 `index.zh.md`：
@@ -152,7 +154,7 @@ def hello():
 
 ## 多语言写作
 
-本模板默认开启中英双语支持。
+模板默认发布中文。要发布英文，在 `config/_default/languages.toml` 的 `[en]` 下设置 `disabled = false`，然后重启预览或重新部署。
 
 ### 文件命名规则
 

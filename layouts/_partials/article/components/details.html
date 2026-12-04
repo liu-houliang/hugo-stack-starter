@@ -57,7 +57,8 @@
                 {{ end }}
 
                 <!-- Pageview count support -->
-                {{ if and (not (eq $Page.Params.comments false)) ($Page.Site.Params.comments.waline.serverURL) }}
+                {{ $comments := $Page.Site.Params.comments }}
+                {{ if and $comments.enabled (eq $comments.provider "waline") (strings.TrimSpace ($comments.waline.serverURL | default "")) $comments.waline.pageview (ne $Page.Params.comments false) }}
                     <span class="article-view" style="display: inline-flex; align-items: center; gap: var(--spacing-md);">
                         {{ partial "helper/icon" "view" }}
                         <span class="article-time--reading">

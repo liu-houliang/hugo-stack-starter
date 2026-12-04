@@ -20,7 +20,7 @@
 | 📱 **移动端导航** | 全新顶部导航栏，含明暗切换、语言切换、汉堡菜单 |
 | 📊 **Stats 统计页** | GitHub 热力图 + 分类/标签分布 + 写作习惯分析 |
 | 🕐 **运行时长** | Footer 显示博客运行天数，点击跳转统计页 |
-| 🌐 **中英双语** | 内置中文/英文双语支持，一键切换 |
+| 🌐 **中英双语** | 默认发布中文，可开启英文版；演示站展示双语 |
 | 💬 **Waline 评论** | 内置 Waline 评论集成，含阅读量统计 |
 | 🚀 **一键部署** | GitHub Actions 自动构建并部署到 GitHub Pages |
 | 🧩 **自定义 Shortcodes** | 时间线（Timeline）、标题分割线（Title） |
@@ -29,91 +29,59 @@
 
 ## 🚀 快速开始
 
-### 方式一：GitHub Template（推荐，5 分钟上线）
+### 在 GitHub 上建站
 
-1. 点击页面右上角 **"Use this template"** → **"Create a new repository"**
-2. 仓库设为 **Public**，填写名称后创建
-3. 进入新仓库 → **Settings** → **Pages** → **Source** 选择 **"GitHub Actions"**
-4. 编辑 `config/_default/config.toml`，修改 `baseurl` 和 `title`
-5. 提交代码，等待 1-2 分钟后访问你的 GitHub Pages 地址 🎉
+1. 点击 **Use this template → Create a new repository**，创建公开仓库。
+2. 在新仓库的 **Settings → Pages → Source** 选择 **GitHub Actions**。
+3. 按下表修改网址和站名，把修改提交到 `main` 或 `master`。在 **Actions → Build and deploy** 查看部署结果，打开部署链接。
 
-### 方式二：本地开发
+## ⚙️ 改成自己的博客
 
-```bash
-# 安装 Hugo Extended 版本（>= 0.120.0）
-brew install hugo          # macOS
-scoop install hugo-extended  # Windows
+配置文件均在 `config/_default/`，资源和文章路径从仓库根目录算起。
 
-# 克隆仓库
-git clone https://github.com/你的用户名/my-blog.git
-cd my-blog
+| 想改什么 | 改哪里 |
+|---|---|
+| 博客网址 | `config.toml` 的 `baseurl`。项目站用 `https://用户名.github.io/仓库名/`，个人主页仓库用 `https://用户名.github.io/` |
+| 中文站名 | `languages.toml` 的 `[zh].title` |
+| 签名和头像 | 在 `params.zh.toml` 的 `[sidebar]` 改 `subtitle`。直接替换 `assets/img/avatar.jpg` 即可换头像 |
+| GitHub 链接 | 在 `menu.zh.toml` 中改 GitHub 菜单项的 `url`，在 `content/about/index.zh.md` 中改 GitHub 卡片的 `website` |
+| 建站日期 | `params.toml` 的 `[footer].launchDate` 控制运行时长，`since` 是版权起始年份 |
 
-# 启动本地服务
-hugo server
-```
+新站默认关闭评论和阅读量。需要时，在 `params.toml` 填入自己的 `comments.waline.serverURL`，再将 `comments.enabled` 设为 `true`。仅使用评论时，把 `comments.waline.pageview` 设为 `false`。[Waline 配置教程](content/post/waline-setup/index.zh.md)
 
-访问 `http://localhost:1313` 预览。
+## 📝 发布第一篇文章
 
+### 直接在 GitHub 写
+
+在仓库首页选 **Add file → Create new file**，文件名填 `content/post/my-first-post/index.zh.md`。复制下面的内容，换上自己的标题、正文和当天日期，然后点 **Commit changes** 提交到部署分支。Actions 部署成功后，打开中文首页查看文章。
+
+```markdown
 ---
-
-## ⚙️ 基础配置
-
-所有配置文件在 `config/_default/` 目录：
-
-```
-config/_default/
-├── config.toml          # 站点标题、域名 ← 必须修改
-├── languages.toml       # 多语言设置
-├── params.toml          # 主题参数（评论、首页布局）
-├── params.zh.toml       # 中文专属参数（头像、副标题）← 建议修改
-├── params.en.toml       # 英文专属参数
-├── menu.zh.toml         # 中文导航菜单
-└── menu.en.toml         # 英文导航菜单
-```
-
-**最小修改清单：**
-
-```toml
-# config.toml
-baseurl = "https://你的用户名.github.io/仓库名/"
-title   = "我的博客"
-
-# params.zh.toml
-[sidebar]
-    subtitle = "你的个性签名"
-
-# params.toml
-[footer]
-    launchDate = "2024-01-01"   # 博客建站日期
-
-[comments.waline]
-    serverURL = "https://你的waline地址/"
-```
-
-> ⚠️ **重要提示**：模板默认配置了作者的 Waline 演示地址（仅供体验）。在正式使用时，请务必将其替换为你自己的 Waline 地址，否则你的评论数据将存放在他人的服务器中！详细部署教程请参考博客内置的《配置 Waline 评论区》文章。
-
----
-
-## 📝 写第一篇文章
-
-```bash
-hugo new content post/my-first-post/index.zh.md
-```
-
-文章 Front Matter 示例：
-
-```yaml
----
-title: "文章标题"
-description: "文章摘要"
+title: "我的第一篇文章"
 date: 2026-01-01
-categories:
-    - Technology
-tags:
-    - Hugo
-image: cover.jpg
+draft: false
 ---
+
+今天，博客开张了。
 ```
+
+### 在本地写和预览
+
+安装与自动部署相同的工具，并把可执行文件加入 PATH：Hugo Extended [0.157.0](https://github.com/gohugoio/hugo/releases/tag/v0.157.0)、Go [1.25.5](https://go.dev/dl/#go1.25.5)。
+
+```sh
+hugo version
+go version
+```
+
+将自己创建的仓库克隆到本地，在仓库根目录执行：
+
+```sh
+hugo new content post/my-first-post/index.zh.md
+hugo server -D
+```
+
+编辑 `content/post/my-first-post/index.zh.md`，在终端显示的网址预览。新文章默认是草稿，`-D` 会显示草稿。准备发布时改成 `draft: false`，确认日期不晚于今天，提交并推送到部署分支。
 
 ---
 
@@ -149,11 +117,17 @@ hugo-stack-starter/
 
 ---
 
-## 🗑️ 如果只需要中文
+## 开启英文版
 
-1. 删除 `config/_default/languages.toml` 中的 `[en]` 块
-2. 删除所有 `.en.toml` 和 `.en.md` 文件
-3. 重启 `hugo server`
+在 `config/_default/languages.toml` 的 `[en]` 下将 `disabled = true` 改为 `disabled = false`。重启本地预览或重新部署后，英文首页出现在 `/en/`，导航会显示语言切换。中文首页仍在站点根路径。
+
+英文站名在同一块的 `title`。英文签名与菜单分别在 `params.en.toml` 和 `menu.en.toml`，关于页在 `content/about/index.en.md`。给文章添加译文时，在原来的 `index.zh.md` 旁新建 `index.en.md`。仓库已保留英文示例。
+
+### 已有双语站如何升级
+
+直接合并新默认值会让下次构建跳过英文页面。**先在升级分支把上面的开关设为 `false`，再合并到部署分支**，即可保留原有英文网址和语言菜单。已有自建 Waline 的站点也应在同一次合并中保留自己的 `serverURL`、`comments.enabled` 和 `pageview` 设置。
+
+使用本仓库 Pages 工作流的用户也可以在合并前打开 **Settings → Secrets and variables → Actions → Variables**，添加仓库变量 `BLOG_ENABLE_ENGLISH`，值为 `true`。它从第一次升级部署起就会启用英文，持续到删除该变量。本地预览仍以文件中的设置为准。
 
 ---
 

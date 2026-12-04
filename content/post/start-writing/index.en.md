@@ -27,6 +27,8 @@ hugo new content post/my-first-post/index.zh.md
 
 Hugo will automatically populate initial content based on the `archetypes/default.md` template.
 
+Run `hugo server -D` to preview your draft. When it is ready, set `draft: false`, check that its date is today or earlier, then commit and push to the deployment branch.
+
 ### Option 2: Manual Creation
 
 Create a new folder under `content/post/`, and then create `index.en.md` inside it:
@@ -152,7 +154,7 @@ Result:
 
 ## Multilingual Writing
 
-This template has built-in support for Chinese and English.
+New sites publish Chinese by default. To publish English posts, set `disabled = false` under `[en]` in `config/_default/languages.toml`, then restart your preview or redeploy.
 
 ### File Naming Convention
 

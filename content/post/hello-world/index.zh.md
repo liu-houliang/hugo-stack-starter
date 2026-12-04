@@ -43,8 +43,9 @@ tags:
 ```toml
 # 改为你的 GitHub Pages 地址
 baseurl = "https://你的用户名.github.io/仓库名/"
-title   = "我的博客"
 ```
+
+在 `config/_default/languages.toml` 的 `[zh]` 下修改 `title`。如需发布英文版，在 `[en]` 下设置 `disabled = false` 并修改英文站名。
 
 ### 第 4 步：推送触发自动部署
 
@@ -56,24 +57,11 @@ title   = "我的博客"
 
 如果你想在本地预览和编写：
 
-### 安装 Hugo（扩展版）
+安装与自动部署相同的工具，并把可执行文件加入 PATH：Hugo Extended [0.157.0](https://github.com/gohugoio/hugo/releases/tag/v0.157.0)、Go [1.25.5](https://go.dev/dl/#go1.25.5)。
 
-```bash
-# macOS
-brew install hugo
-
-# Windows（使用 Scoop）
-scoop install hugo-extended
-
-# Linux（apt）
-sudo apt install hugo
-```
-
-验证安装（需要 Extended 版本）：
-
-```bash
+```sh
 hugo version
-# 输出应包含 extended
+go version
 ```
 
 ### 克隆并运行
@@ -94,18 +82,17 @@ hugo server
 
 | 文件 | 作用 |
 |------|------|
-| `config.toml` | 站点标题、域名、语言 |
-| `languages.toml` | 多语言设置（中/英） |
+| `config.toml` | 域名、默认语言 |
+| `languages.toml` | 中英文站名和语言设置 |
 | `params.toml` | 主题参数（评论、首页布局等） |
 | `params.zh.toml` | 中文专属参数（头像、副标题） |
 | `menu.zh.toml` | 中文导航菜单 |
 
 ### 必须修改的配置
 
-**1. 站点标题和域名** (`config.toml`)：
+**1. 站点域名** (`config.toml`)：
 ```toml
 baseurl = "https://你的域名/"
-title   = "我的博客"
 ```
 
 **2. 你的头像和介绍** (`params.zh.toml`)：

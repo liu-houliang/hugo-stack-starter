@@ -43,8 +43,9 @@ Edit `config/_default/config.toml` directly on GitHub:
 ```toml
 # Replace with your GitHub Pages URL
 baseurl = "https://your-username.github.io/repo-name/"
-title   = "My Blog"
 ```
+
+Set the Chinese title under `[zh]` in `config/_default/languages.toml`. To publish English, set `disabled = false` and edit the title under `[en]`.
 
 ### Step 4: Push to trigger auto-deployment
 
@@ -56,24 +57,11 @@ Every commit triggers GitHub Actions to build and deploy automatically. Wait 1â€
 
 If you prefer to write and preview locally:
 
-### Install Hugo (Extended edition)
+Install the versions used by the deployment workflow and add their executables to PATH: Hugo Extended [0.157.0](https://github.com/gohugoio/hugo/releases/tag/v0.157.0), Go [1.25.5](https://go.dev/dl/#go1.25.5).
 
-```bash
-# macOS
-brew install hugo
-
-# Windows (Scoop)
-scoop install hugo-extended
-
-# Linux (apt)
-sudo apt install hugo
-```
-
-Verify it's the extended edition:
-
-```bash
+```sh
 hugo version
-# Output should include "extended"
+go version
 ```
 
 ### Clone and run
@@ -94,18 +82,17 @@ All config files are in `config/_default/`:
 
 | File | Purpose |
 |------|---------|
-| `config.toml` | Site title, base URL, default language |
-| `languages.toml` | Multilingual settings (zh/en) |
+| `config.toml` | Base URL and default language |
+| `languages.toml` | Site titles and language settings (zh/en) |
 | `params.toml` | Theme parameters (comments, homepage layout) |
 | `params.en.toml` | English-specific parameters (avatar, subtitle) |
 | `menu.en.toml` | English navigation menu |
 
 ### Required changes
 
-**1. Site title and URL** (`config.toml`):
+**1. Site URL** (`config.toml`):
 ```toml
 baseurl = "https://your-domain.com/"
-title   = "My Blog"
 ```
 
 **2. Your avatar and bio** (`params.en.toml`):

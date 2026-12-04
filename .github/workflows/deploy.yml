@@ -24,9 +24,8 @@ jobs:
   build:
     runs-on: ubuntu-latest
     env:
-      DART_SASS_VERSION: 1.97.1
       GO_VERSION: 1.25.5
-      HUGO_VERSION: 0.154.2
+      HUGO_VERSION: 0.157.0
       NODE_VERSION: 24.12.0
       TZ: Europe/Oslo
     steps:
@@ -51,26 +50,14 @@ jobs:
         id: pages
         uses: actions/configure-pages@v5
 
-      - name: Create directory for user-specific executable files
-        run: |
-          mkdir -p "${HOME}/.local"
-
-      - name: Install Dart Sass
-        run: |
-          curl -sLJO "https://github.com/sass/dart-sass/releases/download/${DART_SASS_VERSION}/dart-sass-${DART_SASS_VERSION}-linux-x64.tar.gz"
-          tar -C "${HOME}/.local" -xf "dart-sass-${DART_SASS_VERSION}-linux-x64.tar.gz"
-          rm "dart-sass-${DART_SASS_VERSION}-linux-x64.tar.gz"
-          echo "${HOME}/.local/dart-sass" >> "${GITHUB_PATH}"
-
       - name: Setup Hugo
         uses: peaceiris/actions-hugo@v3
         with:
-          hugo-version: 'latest'
+          hugo-version: ${{ env.HUGO_VERSION }}
           extended: true
 
       - name: Verify installations
         run: |
-          echo "Dart Sass: $(sass --version)"
           echo "Go: $(go version)"
           echo "Hugo: $(hugo version)"
           echo "Node.js: $(node --version)"
@@ -91,6 +78,16 @@ jobs:
           key: hugo-${{ github.run_id }}
           restore-keys:
             hugo-
+
+      - name: Keep English enabled for the demo or an opted-in Pages site
+        if: github.repository == 'liu-houliang/hugo-stack-starter' || vars.BLOG_ENABLE_ENGLISH == 'true'
+        run: echo "HUGO_LANGUAGES_EN_DISABLED=false" >> "$GITHUB_ENV"
+
+      - name: Enable comments for the original demo site
+        if: github.repository == 'liu-houliang/hugo-stack-starter'
+        run: |
+          echo "HUGO_PARAMS_COMMENTS_ENABLED=true" >> "$GITHUB_ENV"
+          echo "HUGO_PARAMS_COMMENTS_WALINE_SERVERURL=https://waline-demo.liuhouliang.com/" >> "$GITHUB_ENV"
 
       - name: Build the site
         run: |
